@@ -1,0 +1,208 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laroya gusto kita</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(135deg, #2c3e50, #5d6d7e);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#333;
+    padding:20px;
+}
+
+.container{
+    background:#f4f6f7;
+    width:90%;
+    max-width:600px;
+    padding:40px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    border-top:6px solid #34495e;
+}
+
+h1{
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+p{
+    line-height:1.8;
+    margin-bottom:15px;
+    font-size:1.05rem;
+}
+
+.question{
+    font-weight:bold;
+    color:#34495e;
+    margin-top:20px;
+}
+
+input{
+    width:250px;
+    max-width:100%;
+    padding:12px;
+    border:1px solid #95a5a6;
+    border-radius:6px;
+    text-align:center;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    border:none;
+    padding:12px 28px;
+    margin:8px;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+    font-family:inherit;
+}
+
+.yes{
+    background:#34495e;
+    color:white;
+}
+
+.yes:hover{
+    background:#2c3e50;
+}
+
+.no{
+    background:#95a5a6;
+    color:white;
+}
+
+.no:hover{
+    background:#7f8c8d;
+}
+
+#message{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid #d5d8dc;
+    line-height:1.8;
+}
+
+#error{
+    color:#c0392b;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen" class="container">
+
+    <h1>Enter Passcode to see my feelings</h1>
+
+    <p>
+        This message is intended for one special person only.
+    </p>
+
+    <p>
+        Enter the secret passcode to continue.
+    </p>
+
+    <br>
+
+    <input
+        type="password"
+        id="passcode"
+        placeholder="Enter Passcode">
+
+    <br><br>
+
+    <button class="yes" onclick="checkPasscode()">
+        Unlock
+    </button>
+
+    <div id="error"></div>
+
+</div>
+
+<!-- CONFESSION PAGE -->
+<div id="mainContent" class="container" style="display:none;">
+
+    <h1>crushh kita</h1>
+
+    <p>
+        Gusto kita, nahiya lang ako i-chat kaya dito na lang.
+        Para may thrill naman.
+    </p>
+
+    <p>
+        Kahit ma-reject ako okay lang, friends pa rin naman tayo diba?
+    </p>
+
+    <p>
+        At kung sakaling hindi ka pa ready, handa akong maghintay.
+        Ganon kita kamahal. Kapag kailangan mo ng tulong,
+        tawagin mo lang ako, nandito lang ako sa gilid. 
+    </p>
+
+    <p class="question">
+        Will you give me a chance?
+    </p>
+
+    <button class="yes" onclick="yesAnswer()">
+        Yes
+    </button>
+
+    <button class="no" onclick="noAnswer()">
+        No 
+    </button>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+function checkPasscode() {
+
+    const code = document.getElementById("passcode").value;
+
+    if(code === "@:143@!:") {
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+    } else {
+
+        document.getElementById("error").innerHTML =
+        "❌ Wrong passcode.";
+
+    }
+}
+
+function yesAnswer() {
+
+    document.getElementById("message").innerHTML =
+    " Screen shot mo tapos send mo sakin kung legit.️";
+}
+
+function noAnswer() {
+
+    alert("⚠️ SYSTEM ERROR 404\nOption 'No' could not be processed.");
+
+    document.getElementById("message").innerHTML =
+    "Pero seryoso, salamat sa pagbabasa nito. Kahit ano pa ang sagot mo, masaya ako na nasabi ko ang nararamdaman ko.";
+}
+</script>
+
+</body>
+</html>
